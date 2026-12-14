@@ -23,7 +23,8 @@
     "start": "electron .",
     "dev": "npm run build && electron .",
     "icons": "electron scripts/make-icons.js",
-    "package": "node scripts/package.js"
+    "package": "node scripts/package.js",
+    "installer": "npm run build && electron-builder --win nsis --x64 --config electron-builder.yml"
   },
   "dependencies": {
     "koffi": "^3.3.2"
@@ -35,6 +36,7 @@
     "@phosphor-icons/react": "^2.1.10",
     "@vitejs/plugin-react": "^4.7.0",
     "electron": "^44.7.0",
+    "electron-builder": "^26.18.0",
     "lucide-react": "^1.53.0",
     "motion": "^14.0.0",
     "react": "^18.3.1",

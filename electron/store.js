@@ -55,7 +55,7 @@ const DEFAULT_SETTINGS = {
   glassTint: 0.5,
   reduceMotion: false,
   hideFromCapture: true,
-  launchAtLogin: true,
+  launchAtLogin: false,
   dragOpens: true,
   pauseInFullscreen: true,
   clockSeconds: false,

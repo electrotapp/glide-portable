@@ -58,14 +58,12 @@ $s.IconLocation = (Join-Path $dest 'Glide.exe') + ',0'
 $s.Description = 'Glide - a fluid glass sidebar'
 $s.Save()
 
-Say '> launch at login'
-$exe = Join-Path $dest 'Glide.exe'
-Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'Glide' -Value "`"$exe`" --startup"
-# clear a stale "disabled" flag from Task Manager's Startup apps, if any
-$approved = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run'
-if (Test-Path $approved) { Remove-ItemProperty $approved -Name 'Glide' -ErrorAction SilentlyContinue }
+# Glide registers itself for autostart only when Settings → Launch at login is switched on
+# (default: off), so nothing is added here. Clear any stale Run entry from an older install.
+Remove-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'Glide' -ErrorAction SilentlyContinue
 
 Say '> starting Glide'
+$exe = Join-Path $dest 'Glide.exe'
 Start-Process $exe -WorkingDirectory $dest
 Say 'Done. Click the pill on the right edge of your screen, or press Win+Shift+X.'
 } catch { Say "ERROR: $_"; exit 1 }

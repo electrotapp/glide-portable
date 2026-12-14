@@ -8,7 +8,7 @@ function mock() {
   const settings = {
     edge: 'right', width: 368, hoverDelay: 120, triggerZone: 'full', closeDelay: 320, showHandle: true,
     theme: 'dark', accent: 'blue', glass: 'live', glassTint: 0.5, reduceMotion: false, hideFromCapture: true,
-    launchAtLogin: true, dragOpens: true, pauseInFullscreen: true, clockSeconds: false, hour12: false, showMedia: true,
+    launchAtLogin: false, dragOpens: true, pauseInFullscreen: true, clockSeconds: false, hour12: false, showMedia: true,
     clipboard: { enabled: true, limit: 300, pasteOnClick: true, skipSensitive: true },
     tabs: [{ id: 'clipboard', on: true }, { id: 'captures', on: true }, { id: 'shelf', on: true }, { id: 'notes', on: true }],
     tools: [

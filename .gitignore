@@ -16,6 +16,9 @@ npm-debug.log*
 Thumbs.db
 desktop.ini
 
+# local agent tool state
+.commandcode/
+
 # editors
 .vscode/
 .idea/

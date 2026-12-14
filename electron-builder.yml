@@ -1,0 +1,53 @@
+appId: app.glide.sidebar
+productName: Glide
+copyright: Copyright © 2026 Leon Lin
+
+# No auto-update: nothing in the app imports electron-updater, so don't emit
+# app-update.yml pointing at a GitHub repo, latest.yml manifests or diff blockmaps.
+publish: null
+generateUpdatesFilesForAllChannels: false
+
+# vite builds the renderer to dist/, so installer output must live elsewhere.
+directories:
+  output: out/installer
+  buildResources: assets
+
+files:
+  - electron/**/*
+  - dist/**/*
+  - assets/**/*
+  - package.json
+
+asar: true
+# koffi ships prebuilt binaries and the optional helper is spawned as a process;
+# both must sit outside the archive.
+asarUnpack:
+  - "**/*.node"
+  - "**/helper/*.exe"
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: assets/icon.ico
+  executableName: Glide
+  artifactName: Glide-Setup-${version}.${ext}
+
+# Per-user install under %LOCALAPPDATA%\Programs\Glide: same place and same
+# privileges as scripts\install.ps1, so no UAC prompt and no admin rights.
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: false
+  createStartMenuShortcut: true
+  shortcutName: Glide
+  installerIcon: assets/icon.ico
+  uninstallerIcon: assets/icon.ico
+  installerHeaderIcon: assets/icon.ico
+  runAfterFinish: true
+  differentialPackage: false
+  # keep settings, clipboard history and the shelf on uninstall, like uninstall.ps1 -KeepData
+  deleteAppDataOnUninstall: false

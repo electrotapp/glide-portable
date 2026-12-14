@@ -6,7 +6,7 @@ const {
 const path = require('path');
 const fs = require('fs');
 const { pathToFileURL } = require('url');
-const { spawn } = require('child_process');
+const { spawn, execFileSync } = require('child_process');
 
 const native = require('./native');
 const { JsonFile, DEFAULT_SETTINGS, SNIPPING_TOOLS, mergeDefaults } = require('./store');
@@ -735,9 +735,17 @@ function boot() {
 
   function applyLogin() {
     if (!app.isPackaged) return;
+    const on = !!S().launchAtLogin;
     try {
-      app.setLoginItemSettings({ openAtLogin: !!S().launchAtLogin, path: process.execPath, args: ['--startup'], name: 'Glide' });
+      app.setLoginItemSettings({ openAtLogin: on, path: process.execPath, args: ['--startup'], name: 'Glide' });
     } catch (e) { log('login item', e); }
+    // Task Manager's Startup apps tab keeps its own "disabled" flag in StartupApproved. Once set, it
+    // suppresses the Run entry even after the user re-enables the setting, so clear it when enabling.
+    if (on) {
+      try {
+        execFileSync('reg.exe', ['delete', 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run', '/v', 'Glide', '/f'], { windowsHide: true, stdio: 'ignore' });
+      } catch { /* no flag: fine */ }
+    }
   }
 
   function setSettings(patch) {
