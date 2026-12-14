@@ -1,5 +1,12 @@
 # Glide
 
+> **This is a fork of [Leonxlnx/glide](https://github.com/Leonxlnx/glide).**
+> [electrotapp/glide-portable](https://github.com/electrotapp/glide-portable) just packages Glide for
+> easy downloads: a Windows installer (`Glide-Setup-*.exe`) and a portable zip are on the
+> [Releases](https://github.com/electrotapp/glide-portable/releases) page. The only source changes
+> are that launch at login is off by default and an installer config was added. All credit for Glide
+> goes to [Leon Lin](https://github.com/Leonxlnx); it stays MIT licensed.
+
 A fluid, Liquid-Glass-style sidebar for Windows. It sits at the edge of your screen as a small pill
 and slides out when you want it: clipboard history, one-click capture tools, your recent captures, a
 file shelf, todo lists and what's playing, in one panel.
